@@ -341,10 +341,12 @@ static int follow_screen(Screen *screen, const char *path)
             if (same_screen(screen, &info))
                 return 0;                       /* still the same one */
         }
+        fprintf(stderr, "player: framebuffer %s was replaced or is gone\n", screen->id);   /* LOG */
         close_screen(screen);                   /* replaced, or gone */
     }
     if (open_screen_quietly(screen, path) != NULL)
         return 0;                               /* nothing to draw on yet; try again next time */
+    fprintf(stderr, "player: now drawing on %s %ux%u\n", screen->id, screen->width, screen->height);   /* LOG */
     clear_screen(screen);
     return 1;
 }
@@ -509,6 +511,7 @@ int main(int argc, char **argv)
         fprintf(stderr, "player: %s: %s\n", screen_path, problem);
         return 1;
     }
+    fprintf(stderr, "player: drawing on %s %ux%u\n", screen.id, screen.width, screen.height);   /* LOG */
     clear_screen(&screen);
     hide_cursor();
 
